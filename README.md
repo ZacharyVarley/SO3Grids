@@ -140,7 +140,7 @@ This writes:
 
 It also caches benchmark artifacts under `benchmark_cache/`:
 
-- `benchmark_cache/grids/<method>/<param>.npy` stores grid points
+- `benchmark_cache/grids/<method>/<param>.csv` stores grid points
 - `benchmark_cache/metrics/<method>.json` stores all cached metric values for that method
 
 Useful flags:

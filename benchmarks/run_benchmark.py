@@ -59,7 +59,7 @@ def grid_cache_path(
     """Return grid cache path for one method/parameter pair."""
     method_dir = method_slug(method_name)
     stem = cache_key(param_name, param_value)
-    return cache_root / "grids" / method_dir / f"{stem}.npy"
+    return cache_root / "grids" / method_dir / f"{stem}.csv"
 
 
 def metrics_cache_path(cache_root: Path, method_name: str) -> Path:
@@ -73,11 +73,11 @@ def ensure_parent_dir(path: Path) -> None:
 
 def save_grid_cache(path: Path, q: np.ndarray) -> None:
     ensure_parent_dir(path)
-    np.save(path, np.asarray(q, dtype=np.float64))
+    np.savetxt(path, np.asarray(q, dtype=np.float64), delimiter=",")
 
 
 def load_grid_cache(path: Path) -> np.ndarray:
-    return np.load(path)
+    return np.loadtxt(path, delimiter=",")
 
 
 def save_metrics_cache(path: Path, payload: dict) -> None:
@@ -285,7 +285,7 @@ def parse_args():
     parser.add_argument(
         "--refresh-grid",
         action="store_true",
-        help="Recompute grids even if cached .npy files exist.",
+        help="Recompute grids even if cached grid files exist.",
     )
     parser.add_argument(
         "--refresh-metrics",
